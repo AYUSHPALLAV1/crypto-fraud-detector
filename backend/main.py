@@ -1,0 +1,44 @@
+
+import os
+from dotenv import load_dotenv
+load_dotenv()  # loads .env locally; on Render, env vars are set via dashboard
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from .modules.dataset_loader import load_dataset
+from .modules.model_service import load_models
+from .routers import predict_routes, trace_routes, graph_routes, dataset_routes, report_routes
+from .database.db import create_tables
+
+app = FastAPI(title='PS11 Crypto Analyzer', version='1.0')
+
+# Allow both local dev and Vercel production frontend
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    # Replace with your actual Vercel URL after first deploy:
+    "https://crypto-fraud-detector.vercel.app",
+    # Wildcard for Vercel preview deployments:
+    "https://crypto-fraud-detector-*.vercel.app",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.on_event('startup')
+async def startup():
+    create_tables()     # Init SQLite tables
+    load_dataset()      # Load all CSVs into memory
+    load_models()       # Load RF + XGBoost + scaler
+    print('All modules ready')
+
+app.include_router(predict_routes.router, prefix='/api/predict', tags=['Prediction'])
+app.include_router(trace_routes.router,   prefix='/api/trace', tags=['Trace'])
+app.include_router(graph_routes.router,   prefix='/api/graph', tags=['Graph'])
+app.include_router(dataset_routes.router, prefix='/api/dataset', tags=['Dataset'])
+app.include_router(report_routes.router,  prefix='/api/report', tags=['Report'])
