@@ -16,10 +16,12 @@ app = FastAPI(title='PS11 Crypto Analyzer', version='1.0')
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:3000",
-    # Replace with your actual Vercel URL after first deploy:
+    # Vercel frontend URLs:
     "https://crypto-fraud-detector.vercel.app",
-    # Wildcard for Vercel preview deployments:
-    "https://crypto-fraud-detector-*.vercel.app",
+    "https://crypto-fraud-detector-ayushpallav1.vercel.app",
+    "https://crypto-fraud-detector-git-master-ayushpallav1.vercel.app",
+    # Allow all vercel preview deployments:
+    "https://crypto-fraud-detector-ayushpallav1s-projects.vercel.app",
 ]
 
 app.add_middleware(
