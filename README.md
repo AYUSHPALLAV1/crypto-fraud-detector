@@ -239,11 +239,9 @@ crypto-fraud-detector/
 
 The system uses an **ensemble** of two models trained on the [Elliptic Bitcoin Dataset](https://www.kaggle.com/datasets/ellipticco/elliptic-data-set):
 
-| Model | Accuracy | F1 Score | AUPRC |
-|---|---|---|---|
-| Random Forest | ~97% | ~0.95 | ~0.98 |
-| XGBoost | ~97% | ~0.95 | ~0.98 |
-| **Ensemble** | **~98%** | **~0.96** | **~0.99** |
+Run `python audit_split.py` with local top-80 CSV exports. A local snapshot contained 29,894 training rows and 16,670 test rows, with 1,083 test rows labeled 1. No transaction IDs overlapped. The test IDs and labels were unchanged in the local test_smote export.
+
+This check cannot establish how features were selected or whether time-dependent neighbors leaked future information. Fit scaling, feature selection and SMOTE on training data only. Record time cutoffs and positive-label mapping before reporting F1 or average precision. Treat predictions as review signals.
 
 ### Feature Engineering
 - 165 features per transaction (93 local + 72 aggregated neighborhood features)
