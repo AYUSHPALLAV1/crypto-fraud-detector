@@ -294,3 +294,7 @@ MIT License — feel free to use, modify, and distribute.
 - [Elliptic](https://www.elliptic.co/) for the Bitcoin transaction dataset
 - [blockchain.com](https://www.blockchain.com/api) for the live transaction API
 - [Bitcoin Abuse Database](https://www.bitcoinabuse.com/) for abuse reporting data
+
+## Evaluate frozen scores locally
+
+Install scikit-learn. Put train_top80.csv and test_top80.csv under backend/data. Export one txid,score row per test transaction with a header, using scores for binary_label 1 from a frozen model. Keep exports outside version control. Run `python evaluate_scores.py path/to/scores.csv`. The command checks split IDs, aligns by transaction ID, reports average precision (non-interpolated), class-1 F1 at 0.5 and a confusion matrix with true rows and predicted columns ordered 0,1. Fit preprocessing, feature selection and resampling on training data only. IDs cannot establish temporal separation or rule out graph leakage. CI uses invented scores to verify arithmetic only. A risk score cannot establish wrongdoing.
